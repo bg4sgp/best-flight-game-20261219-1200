@@ -1,0 +1,32 @@
+/* Lumen Vale shell: the whole game is drawn on one canvas; CSS only frames it. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: radial-gradient(120% 120% at 50% 20%, #16324a 0%, #0a1a28 55%, #050d16 100%);
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  background: #87b8d8;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08);
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (max-aspect-ratio: 4/3) {
+  #sky { border-radius: 0; }
+}
+#fallback {
+  position: absolute; color: #dcecf5; font-size: 15px; letter-spacing: .02em;
+  pointer-events: none; opacity: 0;
+}
+.no-canvas #fallback { opacity: 1; }
